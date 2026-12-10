@@ -8,7 +8,7 @@ export const SITE_URL = (
 export const LAST_UPDATED = '2026-12-10'
 
 // Set to the file name of the garage video in /public (for example '/garage-video.mp4') to show the video area.
-export const GARAGE_VIDEO = null
+export const GARAGE_VIDEO = '/garage-video.mp4'
 
 export const SHOP = {
   name: 'Spanner Lane',
