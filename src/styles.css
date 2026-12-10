@@ -761,3 +761,40 @@ html[data-theme='dark'] .theme-toggle .moon {
   .garage__sweep, .spot__ring { animation: none; }
   .spot__ring { opacity: 0.6; }
 }
+
+/* animated mechanic */
+.mech {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.mech__spin {
+  animation: mech-spin 9s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes mech-spin { to { transform: rotate(360deg); } }
+.mech__chain { animation: mech-chain 0.9s linear infinite; }
+@keyframes mech-chain { to { stroke-dashoffset: -14; } }
+.mech__body {
+  animation: mech-breathe 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+}
+@keyframes mech-breathe { 50% { transform: rotate(-1.2deg) translateY(-1px); } }
+.mech__head {
+  animation: mech-nod 2.6s ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 370px 236px;
+}
+@keyframes mech-nod { 0%, 55%, 100% { transform: rotate(0deg); } 30% { transform: rotate(4deg); } }
+.mech__lamp { opacity: 0.35; animation: mech-lamp 5s ease-in-out infinite; }
+@keyframes mech-lamp { 0%, 100% { opacity: 0.35; } 48% { opacity: 0.3; } 50% { opacity: 0.5; } 52% { opacity: 0.32; } }
+.mech__drip { animation: mech-drip 2.6s ease-in infinite; }
+@keyframes mech-drip { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(64px); opacity: 1; } 100% { transform: translateY(66px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mech__spin, .mech__chain, .mech__body, .mech__head, .mech__lamp, .mech__drip { animation: none; }
+}

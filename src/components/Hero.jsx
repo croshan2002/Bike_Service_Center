@@ -1,3 +1,4 @@
+import Mechanic from './Mechanic'
 import { SHOP } from '../lib/content'
 import { scrollToId } from '../lib/smooth'
 
@@ -27,6 +28,7 @@ export default function Hero() {
         </div>
         <p className="summary">{SHOP.summary}</p>
       </div>
+      <Mechanic />
     </section>
   )
 }
