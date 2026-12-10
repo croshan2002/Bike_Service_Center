@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Garage from './components/Garage'
+import GarageVideo from './components/GarageVideo'
 import Services from './components/Services'
 import Estimator from './components/Estimator'
 import Visit from './components/Visit'
@@ -41,6 +42,7 @@ export default function App() {
       <main id="main">
         <Hero />
         <Garage band={band} />
+        <GarageVideo />
         <Services band={band} setBand={setBand} />
         <Estimator band={band} setBand={setBand} />
         <Visit />

@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useState } from "react";
 import { SERVICE_BY_ID, SHOP, inr, priceFor } from "../lib/content";
-import { prefersReducedMotion } from "../lib/store";
 
 // Hotspots sit on the photo (x, y in % of the image) and open the matching service.
 const SPOTS = [
@@ -11,25 +9,9 @@ const SPOTS = [
   { id: "puncture", x: 82, y: 82, label: "Rear tyre" },
 ];
 
-// A real mechanic at work on a real bike. The photo drifts and zooms with the scroll, a light sweep
-// crosses it, and the hotspots pulse like a work lamp; tapping one shows the job and its price.
+// A real mechanic at work on a real bike. The hotspots pulse; tapping one shows the job and its price.
 export default function Garage({ band }) {
-  const ref = useRef(null);
   const [open, setOpen] = useState("chain");
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [1.04, 1.04] : [1.04, 1.18],
-  );
-  const x = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? ["0%", "0%"] : ["1.5%", "-3%"],
-  );
   const spot = SPOTS.find((s) => s.id === open);
   const job = spot && SERVICE_BY_ID[spot.id];
 
@@ -44,9 +26,9 @@ export default function Garage({ band }) {
           a glowing point to see what we do there and what it costs.
         </p>
       </div>
-      <figure ref={ref} className="garage">
+      <figure className="garage">
         <div className="garage__frame">
-          <motion.div className="garage__zoom" style={{ scale, x }}>
+          <div className="garage__zoom">
             <img
               className="garage__img"
               src="/garage.webp"
@@ -55,11 +37,6 @@ export default function Garage({ band }) {
               alt="A Spanner Lane mechanic kneeling beside a motorcycle on a lift, tightening a bolt near the engine with a spanner, with a tool wall and tool chest behind him"
               loading="lazy"
             />
-            {/* the same photo, cut into soft-edged patches that move on top of it: head, body, arm, wrench */}
-            {["body", "head", "arm", "wrench"].map((k) => (
-              <span key={k} className={`live live--${k}`} aria-hidden="true" />
-            ))}
-            <span className="live__light" aria-hidden="true" />
             {SPOTS.map((s) => (
               <button
                 key={s.id}
@@ -74,8 +51,7 @@ export default function Garage({ band }) {
                 <span className="spot__dot" aria-hidden="true" />
               </button>
             ))}
-          </motion.div>
-          <span className="garage__sweep" aria-hidden="true" />
+          </div>
         </div>
         {job && (
           <figcaption className="garage__card" aria-live="polite">
