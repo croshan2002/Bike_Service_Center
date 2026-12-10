@@ -762,39 +762,68 @@ html[data-theme='dark'] .theme-toggle .moon {
   .spot__ring { opacity: 0.6; }
 }
 
-/* animated mechanic */
-.mech {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  border-radius: 14px;
-  border: 1px solid var(--line);
+/* living photo: soft-edged copies of the photo, each moving a little on top of the still one */
+.live {
+  position: absolute;
+  inset: 0;
+  background: url('/garage.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  will-change: transform;
 }
-.mech__spin {
-  animation: mech-spin 9s linear infinite;
-  transform-box: fill-box;
-  transform-origin: center;
+.live--body {
+  -webkit-mask-image: radial-gradient(ellipse 20% 30% at 27% 66%, #000 45%, transparent 100%);
+  mask-image: radial-gradient(ellipse 20% 30% at 27% 66%, #000 45%, transparent 100%);
+  transform-origin: 24% 85%;
+  animation: live-breathe 3.6s ease-in-out infinite;
 }
-@keyframes mech-spin { to { transform: rotate(360deg); } }
-.mech__chain { animation: mech-chain 0.9s linear infinite; }
-@keyframes mech-chain { to { stroke-dashoffset: -14; } }
-.mech__body {
-  animation: mech-breathe 3.4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: 30% 100%;
+.live--head {
+  -webkit-mask-image: radial-gradient(ellipse 9% 15% at 43.5% 40%, #000 50%, transparent 100%);
+  mask-image: radial-gradient(ellipse 9% 15% at 43.5% 40%, #000 50%, transparent 100%);
+  transform-origin: 41% 52%;
+  animation: live-nod 2.6s ease-in-out infinite;
 }
-@keyframes mech-breathe { 50% { transform: rotate(-1.2deg) translateY(-1px); } }
-.mech__head {
-  animation: mech-nod 2.6s ease-in-out infinite;
-  transform-box: view-box;
-  transform-origin: 370px 236px;
+.live--arm {
+  -webkit-mask-image: radial-gradient(ellipse 15% 11% at 53% 66%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 15% 11% at 53% 66%, #000 40%, transparent 100%);
+  transform-origin: 39% 65%;
+  animation: live-arm 2.6s ease-in-out infinite;
 }
-@keyframes mech-nod { 0%, 55%, 100% { transform: rotate(0deg); } 30% { transform: rotate(4deg); } }
-.mech__lamp { opacity: 0.35; animation: mech-lamp 5s ease-in-out infinite; }
-@keyframes mech-lamp { 0%, 100% { opacity: 0.35; } 48% { opacity: 0.3; } 50% { opacity: 0.5; } 52% { opacity: 0.32; } }
-.mech__drip { animation: mech-drip 2.6s ease-in infinite; }
-@keyframes mech-drip { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 80% { transform: translateY(64px); opacity: 1; } 100% { transform: translateY(66px); opacity: 0; } }
+.live--wrench {
+  -webkit-mask-image: radial-gradient(ellipse 7.5% 7% at 58% 68.5%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 7.5% 7% at 58% 68.5%, #000 40%, transparent 100%);
+  transform-origin: 61% 67%;
+  animation: live-wrench 2.6s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+.live__light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 30% 25% at 88% 0%, rgba(255, 255, 255, 0.55), transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: live-light 5s ease-in-out infinite;
+}
+/* slow pull, quick return, like a ratchet */
+@keyframes live-wrench {
+  0%, 100% { transform: rotate(-4deg); }
+  66% { transform: rotate(4.5deg); }
+}
+@keyframes live-arm {
+  0%, 100% { transform: rotate(-0.7deg) translateX(-2px); }
+  66% { transform: rotate(0.7deg) translateX(2px); }
+}
+@keyframes live-nod {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(1.6deg) translateY(2px); }
+}
+@keyframes live-breathe {
+  50% { transform: scale(1.006) translateY(-1px); }
+}
+@keyframes live-light {
+  0%, 100% { opacity: 0.7; }
+  48% { opacity: 0.6; }
+  50% { opacity: 1; }
+  53% { opacity: 0.65; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .mech__spin, .mech__chain, .mech__body, .mech__head, .mech__lamp, .mech__drip { animation: none; }
+  .live, .live__light { animation: none; }
 }

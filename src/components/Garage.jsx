@@ -55,6 +55,11 @@ export default function Garage({ band }) {
               alt="A Spanner Lane mechanic kneeling beside a motorcycle on a lift, tightening a bolt near the engine with a spanner, with a tool wall and tool chest behind him"
               loading="lazy"
             />
+            {/* the same photo, cut into soft-edged patches that move on top of it: head, body, arm, wrench */}
+            {["body", "head", "arm", "wrench"].map((k) => (
+              <span key={k} className={`live live--${k}`} aria-hidden="true" />
+            ))}
+            <span className="live__light" aria-hidden="true" />
             {SPOTS.map((s) => (
               <button
                 key={s.id}
