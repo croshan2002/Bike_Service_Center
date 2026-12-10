@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Bench from './components/Bench'
+import Garage from './components/Garage'
 import Services from './components/Services'
 import Estimator from './components/Estimator'
 import Visit from './components/Visit'
@@ -43,6 +44,7 @@ export default function App() {
       <Nav onToggleTheme={toggleTheme} theme={mounted ? theme : null} />
       <main id="main">
         <Bench theme={theme} mounted={mounted} fitted={fitted} fit={fit} reset={reset} />
+        <Garage band={band} />
         <Services band={band} setBand={setBand} fitted={fitted} />
         <Estimator band={band} setBand={setBand} />
         <Visit />
