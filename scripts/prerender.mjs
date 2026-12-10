@@ -70,7 +70,7 @@ const head = `
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="An engine on the Spanner Lane workbench" />
+    <meta property="og:image:alt" content="Spanner Lane motorcycle service garage in Edappally, Kochi" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
@@ -134,7 +134,7 @@ ${FAQ.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## Links
 
-- [Home and engine puzzle](${SITE_URL}/)
+- [Home](${SITE_URL}/)
 - [Prices](${SITE_URL}/#prices)
 - [Which service do I need](${SITE_URL}/#estimate)
 - [Address and hours](${SITE_URL}/#visit)

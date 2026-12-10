@@ -21,8 +21,6 @@ export const SHOP = {
   phoneDisplay: '0484 400 6500',
   email: 'hello@spannerlane.example',
   geo: { lat: 10.0261, lng: 76.3083 },
-  coupon: 'SPANNER15',
-  couponOff: 15,
   pickupKm: 8,
   pickupFee: 149,
   warrantyDays: 30,
@@ -46,19 +44,6 @@ export const BANDS = [
   { id: 'mid', name: '161 to 400 cc', eg: 'Classic 350, Duke 250, Apache RR 310', factor: 1.35 },
   { id: 'big', name: '401 to 650 cc', eg: 'Interceptor 650, Himalayan 450', factor: 1.8 },
 ]
-
-// The engine puzzle. Each part unlocks a service when fitted. `needs` = part that must be on first.
-// target: where it goes on the engine; rest: where it lies on the bench; rot: fitted rotation (radians).
-export const PARTS = [
-  { id: 'barrel', name: 'Cylinder barrel', needs: null, service: 'compression', target: [0, 1.32, 0], rot: [0, 0, 0], rest: [-2.6, 0, 1.3] },
-  { id: 'head', name: 'Cylinder head', needs: 'barrel', service: 'tappet', target: [0, 1.98, 0], rot: [0, 0, 0], rest: [2.7, 0, -1.4] },
-  { id: 'plug', name: 'Spark plug', needs: 'head', service: 'plug', target: [0.42, 2.02, 0.42], rot: [0.55, 0, -0.55], rest: [1.5, 0, 1.9] },
-  { id: 'oil', name: 'Oil filter', needs: null, service: 'oil', target: [0.86, 0.55, 0.55], rot: [0, 0, Math.PI / 2], rest: [-1.4, 0, 2.1] },
-  { id: 'air', name: 'Air filter box', needs: null, service: 'air', target: [-1.12, 1.12, 0], rot: [0, 0, 0], rest: [3.0, 0, 1.0] },
-  { id: 'clutch', name: 'Clutch cover', needs: null, service: 'clutch', target: [0.25, 0.62, 0.86], rot: [Math.PI / 2, 0, 0], rest: [-3.0, 0, -1.0] },
-  { id: 'sprocket', name: 'Front sprocket', needs: null, service: 'chain', target: [-0.55, 0.48, -0.86], rot: [Math.PI / 2, 0, 0], rest: [0.3, 0, -2.2] },
-]
-export const PART_BY_ID = Object.fromEntries(PARTS.map((p) => [p.id, p]))
 
 // Single jobs (prices for bikes up to 160 cc; see BANDS for bigger engines).
 export const SERVICES = [
@@ -136,10 +121,6 @@ export const FAQ = [
   {
     q: 'Do I need to book, and how do I pay?',
     a: 'Walk-ins are welcome, but call ahead for a major service or a 650 cc bike so a bay is free. Saturday mornings fill up first. We take cash, UPI, debit and credit cards.',
-  },
-  {
-    q: 'What is the engine puzzle on this page?',
-    a: 'Each engine part you fit shows the service we do on it. Fit all seven to get a 15% discount code for a major service.',
   },
   {
     q: 'When is Spanner Lane open?',

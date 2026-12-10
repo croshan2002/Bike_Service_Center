@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Nav from './components/Nav'
-import Bench from './components/Bench'
+import Hero from './components/Hero'
 import Garage from './components/Garage'
 import Services from './components/Services'
 import Estimator from './components/Estimator'
@@ -15,7 +15,6 @@ const THEME_COLOUR = { light: '#eeeeea', dark: '#131518' }
 export default function App() {
   const [theme, setTheme] = useState('light')
   const [mounted, setMounted] = useState(false)
-  const [fitted, setFitted] = useState([])
   const [band, setBand] = useState('small')
 
   useEffect(() => {
@@ -23,9 +22,6 @@ export default function App() {
     setMounted(true)
     return initSmoothScroll()
   }, [])
-
-  const fit = useCallback((id) => setFitted((l) => (l.includes(id) ? l : [...l, id])), [])
-  const reset = useCallback(() => setFitted([]), [])
 
   const toggleTheme = () => {
     const next = readTheme() === 'dark' ? 'light' : 'dark'
@@ -43,9 +39,9 @@ export default function App() {
     <>
       <Nav onToggleTheme={toggleTheme} theme={mounted ? theme : null} />
       <main id="main">
-        <Bench theme={theme} mounted={mounted} fitted={fitted} fit={fit} reset={reset} />
+        <Hero />
         <Garage band={band} />
-        <Services band={band} setBand={setBand} fitted={fitted} />
+        <Services band={band} setBand={setBand} />
         <Estimator band={band} setBand={setBand} />
         <Visit />
         <Faq />

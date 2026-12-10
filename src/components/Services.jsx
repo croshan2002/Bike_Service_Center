@@ -1,4 +1,4 @@
-import { BANDS, PACKAGES, SERVICES, PARTS, SHOP, inr, priceFor } from '../lib/content'
+import { BANDS, PACKAGES, SERVICES, SHOP, inr, priceFor } from '../lib/content'
 
 export function BandPicker({ band, setBand, name }) {
   return (
@@ -16,8 +16,7 @@ export function BandPicker({ band, setBand, name }) {
   )
 }
 
-export default function Services({ band, setBand, fitted }) {
-  const unlocked = new Set(PARTS.filter((p) => fitted.includes(p.id)).map((p) => p.service))
+export default function Services({ band, setBand }) {
   return (
     <section id="prices" className="band" aria-labelledby="prices-title">
       <div className="band__head">
@@ -50,7 +49,7 @@ export default function Services({ band, setBand, fitted }) {
         <caption className="sr-only">Single job prices for the selected engine size</caption>
         <tbody>
           {SERVICES.map((s) => (
-            <tr key={s.id} className={unlocked.has(s.id) ? 'is-new' : ''}>
+            <tr key={s.id}>
               <th scope="row">
                 {s.name}
                 <span>{s.text}</span>
