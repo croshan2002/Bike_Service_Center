@@ -5,7 +5,7 @@ export const SITE_URL = (
   'https://www.example.com'
 ).replace(/\/$/, '')
 
-export const LAST_UPDATED = '2026-12-02'
+export const LAST_UPDATED = '2026-12-10'
 
 export const SHOP = {
   name: 'Spanner Lane',
@@ -25,6 +25,9 @@ export const SHOP = {
   couponOff: 15,
   pickupKm: 8,
   pickupFee: 149,
+  warrantyDays: 30,
+  warrantyKm: 500,
+  payments: 'cash, UPI, debit and credit cards',
 }
 
 export const HOURS = [
@@ -59,13 +62,18 @@ export const PART_BY_ID = Object.fromEntries(PARTS.map((p) => [p.id, p]))
 
 // Single jobs (prices for bikes up to 160 cc; see BANDS for bigger engines).
 export const SERVICES = [
-  { id: 'oil', name: 'Engine oil and filter change', price: 449, mins: 30, text: 'Drain, new oil filter, refill with the grade your manual asks for. Oil billed at MRP.' },
-  { id: 'plug', name: 'Spark plug check and replacement', price: 149, mins: 15, text: 'Gap checked and the electrode read for running condition; a new plug is fitted if worn (plug at MRP).' },
-  { id: 'air', name: 'Air filter clean', price: 199, mins: 20, text: 'Foam filters washed and re-oiled, paper filters blown out or replaced.' },
-  { id: 'clutch', name: 'Clutch adjustment', price: 249, mins: 30, text: 'Free play set, cable lubricated, plates checked for slip under load.' },
-  { id: 'chain', name: 'Chain clean, lube and adjust', price: 299, mins: 30, text: 'Degreased with a chain brush, lubed, slack set to spec and rear wheel aligned.' },
-  { id: 'tappet', name: 'Valve clearance (tappet) adjustment', price: 399, mins: 45, text: 'Checked cold with feeler gauges and set to spec. Fixes ticking and hard starting.' },
-  { id: 'compression', name: 'Compression test', price: 299, mins: 20, text: 'Tells us if rings and valves are sealing, before you spend on a top-end job.' },
+  { id: 'oil', name: 'Engine oil and filter change', price: 149, mins: 30, text: 'Drain, new oil filter fitted, refill with the grade your manual asks for. Oil and filter billed at MRP.' },
+  { id: 'plug', name: 'Spark plug check and replacement', price: 99, mins: 15, text: 'Gap checked and the electrode read for running condition; a new plug is fitted if worn (plug at MRP).' },
+  { id: 'air', name: 'Air filter clean', price: 149, mins: 20, text: 'Foam filters washed and re-oiled, paper filters blown out. A new filter is billed at MRP.' },
+  { id: 'clutch', name: 'Clutch adjustment', price: 149, mins: 30, text: 'Free play set, cable lubricated, plates checked for slip under load. Worn plates are quoted separately.' },
+  { id: 'chain', name: 'Chain clean, lube and adjust', price: 199, mins: 30, text: 'Degreased with a chain brush, lubed, slack set to spec and rear wheel aligned.' },
+  { id: 'tappet', name: 'Valve clearance (tappet) adjustment', price: 349, mins: 45, text: 'Checked cold with feeler gauges and set to spec. Fixes ticking and hard starting.' },
+  { id: 'compression', name: 'Compression test', price: 249, mins: 20, text: 'Tells us if rings and valves are sealing, before you spend on a top-end job.' },
+  { id: 'brake', name: 'Brake pad replacement (per wheel)', price: 249, mins: 30, text: 'Old pads out, calliper cleaned and greased, new pads bedded in. Pads billed at MRP.' },
+  { id: 'cvt', name: 'Scooter belt and roller service', price: 499, mins: 60, flat: true, text: 'For automatic scooters. CVT cover opened, belt, rollers and clutch springs checked and cleaned. Parts billed at MRP.' },
+  { id: 'sprocket', name: 'Chain and sprocket set replacement', price: 599, mins: 60, text: 'Chain and both sprockets replaced as a matched set and the chain adjusted. Set billed at MRP.' },
+  { id: 'puncture', name: 'Tubeless puncture repair', price: 100, mins: 15, flat: true, text: 'Plug or patch fitted and the pressure reset. Same price for any engine size.' },
+  { id: 'battery', name: 'Battery test and top-up charge', price: 99, mins: 30, flat: true, text: 'Voltage and charging-system check, terminals cleaned. A new battery is billed at MRP.' },
 ]
 export const SERVICE_BY_ID = Object.fromEntries(SERVICES.map((s) => [s.id, s]))
 
@@ -99,7 +107,7 @@ export const PACKAGES = [
 export const FAQ = [
   {
     q: 'How much does a bike service cost at Spanner Lane?',
-    a: 'A general service costs ₹899 for bikes up to 160 cc, ₹1,209 for 161 to 400 cc and ₹1,619 for 401 to 650 cc. Engine oil and parts are billed at MRP and shown to you before fitting.',
+    a: 'A general service costs ₹899 for bikes up to 160 cc, ₹1,209 for 161 to 400 cc and ₹1,619 for 401 to 650 cc. Prices are labour including GST. Engine oil and parts are billed at MRP, and we tell you the amount before fitting.',
   },
   {
     q: 'How often should I service my motorcycle?',
@@ -118,6 +126,18 @@ export const FAQ = [
     a: 'Yes, within 8 km of Edappally for ₹149 both ways. A rider photographs the bike and odometer at pickup.',
   },
   {
+    q: 'What if you find extra work during the service?',
+    a: 'We call you before doing anything that is not on your job card, with the part and the price. Nothing extra is fitted or billed without your yes. Replaced parts are handed back.',
+  },
+  {
+    q: 'Is there a warranty on the work?',
+    a: 'Yes, 30 days or 500 km, whichever comes first, on our labour. Parts carry the maker’s warranty. If something we did is not right, bring it back and we fix it free.',
+  },
+  {
+    q: 'Do I need to book, and how do I pay?',
+    a: 'Walk-ins are welcome, but call ahead for a major service or a 650 cc bike so a bay is free. Saturday mornings fill up first. We take cash, UPI, debit and credit cards.',
+  },
+  {
     q: 'What is the engine puzzle on this page?',
     a: 'Each engine part you fit shows the service we do on it. Fit all seven to get a 15% discount code for a major service.',
   },
@@ -127,7 +147,8 @@ export const FAQ = [
   },
 ]
 
-export const priceFor = (base, band) => {
+export const priceFor = (base, band, flat = false) => {
+  if (flat) return base
   const f = BANDS.find((b) => b.id === band)?.factor ?? 1
   return Math.round((base * f) / 10) * 10 - 1
 }

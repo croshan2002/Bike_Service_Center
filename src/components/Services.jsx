@@ -1,4 +1,4 @@
-import { BANDS, PACKAGES, SERVICES, PARTS, inr, priceFor } from '../lib/content'
+import { BANDS, PACKAGES, SERVICES, PARTS, SHOP, inr, priceFor } from '../lib/content'
 
 export function BandPicker({ band, setBand, name }) {
   return (
@@ -24,7 +24,7 @@ export default function Services({ band, setBand, fitted }) {
         <h2 id="prices-title" className="h2">
           Service packages and prices
         </h2>
-        <p className="lede">Labour prices including GST. Engine oil and parts are billed at MRP and shown to you before fitting.</p>
+        <p className="lede">Labour prices including GST. Engine oil and parts are billed at MRP and shown to you before fitting. Work carries a {SHOP.warrantyDays}-day or {SHOP.warrantyKm} km warranty.</p>
       </div>
       <BandPicker band={band} setBand={setBand} name="price-band" />
 
@@ -56,7 +56,7 @@ export default function Services({ band, setBand, fitted }) {
                 <span>{s.text}</span>
               </th>
               <td className="jobs__mins">{s.mins} min</td>
-              <td className="jobs__price">{inr(priceFor(s.price, band))}</td>
+              <td className="jobs__price">{inr(priceFor(s.price, band, s.flat))}</td>
             </tr>
           ))}
         </tbody>

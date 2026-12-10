@@ -17,10 +17,10 @@ const title = `${SHOP.name}: motorcycle service in Edappally, Kochi | Prices`
 const description = `Bike and scooter service garage in Edappally, Kochi. General service from ₹899 (up to 160 cc), major service, chain, clutch, tappet and oil change at fixed prices. Pickup and drop within ${SHOP.pickupKm} km. Call ${SHOP.phoneDisplay}.`
 const ogImage = `${SITE_URL}/og.png`
 const biz = { '@id': `${SITE_URL}/#business` }
-const offerFor = (name, desc, base) => ({
+const offerFor = (name, desc, base, flat) => ({
   '@type': 'Offer',
   itemOffered: { '@type': 'Service', name, description: desc, provider: biz },
-  priceSpecification: BANDS.map((b) => ({ '@type': 'UnitPriceSpecification', price: priceFor(base, b.id), priceCurrency: 'INR', name: `Engine ${b.name}` })),
+  priceSpecification: BANDS.map((b) => ({ '@type': 'UnitPriceSpecification', price: priceFor(base, b.id, flat), priceCurrency: 'INR', name: `Engine ${b.name}` })),
 })
 
 const jsonLd = {
@@ -47,7 +47,7 @@ const jsonLd = {
         name: 'Motorcycle services',
         itemListElement: [
           ...PACKAGES.map((p) => offerFor(p.name, `${p.every}. Includes: ${p.includes.join(', ')}.`, p.price)),
-          ...SERVICES.map((sv) => offerFor(sv.name, sv.text, sv.price)),
+          ...SERVICES.map((sv) => offerFor(sv.name, sv.text, sv.price, sv.flat)),
         ],
       },
     },
@@ -104,7 +104,7 @@ const fmt = (t) => {
   const [h, m] = t.split(':').map(Number)
   return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h >= 12 ? 'pm' : 'am'}`
 }
-const bandPrices = (base) => BANDS.map((b) => `${b.name} ₹${priceFor(base, b.id).toLocaleString('en-IN')}`).join(', ')
+const bandPrices = (base, flat) => BANDS.map((b) => `${b.name} ₹${priceFor(base, b.id, flat).toLocaleString('en-IN')}`).join(', ')
 fs.writeFileSync(
   path.join(dist, 'llms.txt'),
   `# ${SHOP.name}
@@ -126,7 +126,7 @@ ${PACKAGES.map((p) => `- ${p.name}: ${bandPrices(p.price)}. ${p.every}, about ${
 
 ## Single jobs
 
-${SERVICES.map((sv) => `- ${sv.name} (${sv.mins} min): ${bandPrices(sv.price)}. ${sv.text}`).join('\n')}
+${SERVICES.map((sv) => `- ${sv.name} (${sv.mins} min): ${bandPrices(sv.price, sv.flat)}. ${sv.text}`).join('\n')}
 
 ## Frequently asked questions
 

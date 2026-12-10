@@ -62,6 +62,7 @@ export default function Visit() {
           <p className="small">
             Pickup and drop within {SHOP.pickupKm} km for ₹{SHOP.pickupFee}, both ways. Old parts are always handed back.
           </p>
+          <p className="small">Walk-ins welcome; call ahead for major services. We take {SHOP.payments}.</p>
         </div>
         <table className="hours">
           <caption className="sr-only">Opening hours</caption>
